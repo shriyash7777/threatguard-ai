@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0"/>
+  <title>ThreatGuard AI | HACKADEMIC</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <i class="fas fa-shield-halved"></i>
+    <span>ThreatGuard AI</span>
+  </div>
+  <p class="sub">
+    AI-Powered Cyber Attack &amp; Deepfake Detection System
+  </p>
+  <p class="credits">
+    Amisha Negi | BCA 6th Semester |
+    Himalayan Institute of Technology | HACKADEMIC 2026
+  </p>
+  <div class="stack-row">
+    <span class="stk">Python</span>
+    <span class="stk">Flask</span>
+    <span class="stk">OpenCV</span>
+    <span class="stk">Firebase</span>
+    <span class="stk">Vercel</span>
+  </div>
+</header>
+
+<!-- ── TABS ── -->
+<nav class="tabs">
+  <button class="tab active"
+    onclick="showTab('detector',this)">
+    <i class="fas fa-image"></i> Deepfake Detector
+  </button>
+  <button class="tab"
+    onclick="showTab('threats',this)">
+    <i class="fas fa-bug"></i> Cyber Threats
+  </button>
+  <button class="tab"
+    onclick="showTab('dashboard',this)">
+    <i class="fas fa-chart-bar"></i> Dashboard
+  </button>
+  <button class="tab"
+    onclick="showTab('awareness',this)">
+    <i class="fas fa-lightbulb"></i> Awareness
+  </button>
+</nav>
+
+<main>
+
+  <!-- ══ TAB 1: DEEPFAKE DETECTOR ══ -->
+  <div id="tab-detector" class="pane active">
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-robot"></i>
+        AI Image &amp; Deepfake Analyzer
+      </h2>
+      <p class="desc">
+        Upload any image to check if it is real,
+        AI-generated, or a deepfake using OpenCV analysis
+      </p>
+
+      <!-- Upload Zone -->
+      <div class="upload-zone" id="uploadZone"
+        onclick="document.getElementById('fileInput')
+          .click()">
+        <div id="placeholder">
+          <i class="fas fa-cloud-upload-alt uicon"></i>
+          <p>Click to upload or drag &amp; drop</p>
+          <p class="hint">
+            JPG, PNG, WEBP — Max 10MB
+          </p>
+        </div>
+        <img id="previewImg" style="display:none"/>
+      </div>
+      <input type="file" id="fileInput"
+        accept="image/*" style="display:none"
+        onchange="handleFile(event)"/>
+
+      <div class="btn-row">
+        <button class="btn-p" id="analyzeBtn"
+          onclick="analyzeImage(null)" disabled>
+          <i class="fas fa-brain"></i> Analyze Image
+        </button>
+        <button class="btn-s" onclick="resetAll()">
+          <i class="fas fa-redo"></i> Reset
+        </button>
+      </div>
+
+      <!-- Loader -->
+      <div class="loader" id="loader">
+        <div class="spin"></div>
+        <p id="loaderTxt">
+          Loading image with OpenCV...
+        </p>
+        <div class="prog-bar">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="resultBox" style="display:none">
+        <div class="res-head" id="resHead">
+          <span class="res-icon" id="resIcon"></span>
+          <div>
+            <div class="res-verdict"
+              id="resVerdict"></div>
+            <div class="res-risk" id="resRisk"></div>
+            <div class="res-engine"
+              id="resEngine"></div>
+          </div>
+        </div>
+        <div class="res-body">
+          <div class="score-sec">
+            <p class="score-lbl">
+              AI Detection Score:
+              <strong id="scoreStr"></strong>
+            </p>
+            <div class="score-track">
+              <div class="score-fill"
+                id="scoreFill"></div>
+            </div>
+          </div>
+          <h4 class="sec-title">
+            <i class="fas fa-microchip"></i>
+            OpenCV Feature Analysis
+          </h4>
+          <div class="feat-grid" id="featGrid"></div>
+          <h4 class="sec-title">
+            <i class="fas fa-search"></i>
+            Detection Findings
+          </h4>
+          <div id="reasonsList"></div>
+          <div class="tech-box">
+            <h4>
+              <i class="fas fa-flask"></i>
+              Technical Explanation
+            </h4>
+            <p id="techTxt"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Demo Samples -->
+    <div class="card">
+      <h2>
+        <i class="fas fa-flask"></i>
+        Quick Demo Samples
+      </h2>
+      <p class="desc">
+        Click a sample to see how OpenCV detection works
+      </p>
+      <div class="samples">
+        <div class="sample"
+          onclick="analyzeImage('real')">
+          <div class="si">📷</div>
+          <h4>Real Photo</h4>
+          <p>Natural camera photograph</p>
+        </div>
+        <div class="sample"
+          onclick="analyzeImage('ai')">
+          <div class="si">🤖</div>
+          <h4>AI Generated</h4>
+          <p>Midjourney / DALL-E / SD image</p>
+        </div>
+        <div class="sample"
+          onclick="analyzeImage('deepfake')">
+          <div class="si">👤</div>
+          <h4>Deepfake Face</h4>
+          <p>GAN face-swapped image</p>
+        </div>
+        <div class="sample"
+          onclick="analyzeImage('morphed')">
+          <div class="si">🪪</div>
+          <h4>Morphed Document</h4>
+          <p>AI-altered identity document</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB 2: CYBER THREATS ══ -->
+  <div id="tab-threats" class="pane">
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-exclamation-triangle"></i>
+        Cyber Threat Analyzer
+      </h2>
+      <p class="desc">
+        Select a threat type to view attack methodology,
+        IOCs, detection techniques and mitigation
+      </p>
+      <div class="input-row">
+        <select id="threatSel" class="sel">
+          <option value="">
+            Select Threat Type...
+          </option>
+          <option value="phishing">
+            AI-Generated Phishing Attack
+          </option>
+          <option value="ransomware">
+            Ransomware / Malware
+          </option>
+          <option value="credential">
+            Credential Theft
+          </option>
+          <option value="bruteforce">
+            Brute-Force Attack
+          </option>
+          <option value="suspicious">
+            Suspicious Login Behavior
+          </option>
+        </select>
+        <button class="btn-p"
+          onclick="analyzeThreat()">
+          <i class="fas fa-search"></i> Analyze
+        </button>
+      </div>
+      <div id="threatResult"></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-satellite-dish"></i>
+        Threat Intelligence Feed
+      </h2>
+      <div class="feed">
+        <div class="fi">
+          <span class="fb crit">CRITICAL</span>
+          <span class="ft">LockBit 3.0 targeting
+          Indian healthcare sector — new IOCs
+          published</span>
+          <span class="fd">2026-06-06</span>
+        </div>
+        <div class="fi">
+          <span class="fb high">HIGH</span>
+          <span class="ft">WormGPT spear phishing
+          campaign targeting students and
+          professionals</span>
+          <span class="fd">2026-06-02</span>
+        </div>
+        <div class="fi">
+          <span class="fb high">HIGH</span>
+          <span class="ft">Deepfake CEO voice fraud —
+          Rs. 40 lakh stolen from
+          Pune-based company</span>
+          <span class="fd">2026-05-28</span>
+        </div>
+        <div class="fi">
+          <span class="fb med">MEDIUM</span>
+          <span class="ft">Credential stuffing on
+          Indian banking portals —
+          1.2M accounts affected</span>
+          <span class="fd">2026-05-20</span>
+        </div>
+        <div class="fi">
+          <span class="fb low">LOW</span>
+          <span class="ft">Malicious PyPI package
+          targeting Python developers —
+          remove py-requests2</span>
+          <span class="fd">2026-05-14</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB 3: DASHBOARD ══ -->
+  <div id="tab-dashboard" class="pane">
+
+    <div class="stats-grid">
+      <div class="stat">
+        <i class="fas fa-images si blue"></i>
+        <div class="sn" id="totalScans">—</div>
+        <div class="sl">Images Analyzed</div>
+      </div>
+      <div class="stat">
+        <i class="fas fa-robot si red"></i>
+        <div class="sn" id="dfCount">—</div>
+        <div class="sl">Deepfakes Detected</div>
+      </div>
+      <div class="stat">
+        <i class="fas fa-check-circle si green"></i>
+        <div class="sn" id="realCount">—</div>
+        <div class="sl">Real Images</div>
+      </div>
+      <div class="stat">
+        <i class="fas fa-bug si orange"></i>
+        <div class="sn" id="threatCount">—</div>
+        <div class="sl">Threats Analyzed</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>
+          <i class="fas fa-history"></i>
+          Recent Scan History
+        </h2>
+        <button class="btn-s sm"
+          onclick="loadDashboard()">
+          <i class="fas fa-sync"></i> Refresh
+        </button>
+      </div>
+      <div id="histList">
+        <div class="empty">
+          <i class="fas fa-inbox"></i>
+          <p>No scans yet. Analyze an image first!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-layer-group"></i>
+        Technology Stack
+      </h2>
+      <div class="tech-grid">
+        <div class="tg-item">
+          <div class="tgi">🐍</div>
+          <h4>Python</h4>
+          <p>Backend detection engine</p>
+        </div>
+        <div class="tg-item">
+          <div class="tgi">⚗️</div>
+          <h4>Flask</h4>
+          <p>REST API endpoints</p>
+        </div>
+        <div class="tg-item">
+          <div class="tgi">👁️</div>
+          <h4>OpenCV</h4>
+          <p>Image feature extraction</p>
+        </div>
+        <div class="tg-item">
+          <div class="tgi">🔥</div>
+          <h4>Firebase</h4>
+          <p>Firestore cloud database</p>
+        </div>
+        <div class="tg-item">
+          <div class="tgi">▲</div>
+          <h4>Vercel</h4>
+          <p>Full-stack hosting</p>
+        </div>
+        <div class="tg-item">
+          <div class="tgi">🌐</div>
+          <h4>HTML/CSS/JS</h4>
+          <p>Frontend interface</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TAB 4: AWARENESS ══ -->
+  <div id="tab-awareness" class="pane">
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-graduation-cap"></i>
+        What is a Deepfake?
+      </h2>
+      <p class="desc">
+        Deepfakes are AI-generated synthetic media using
+        Generative Adversarial Networks (GANs) to replace
+        a person's likeness — increasingly used for fraud,
+        misinformation, and identity theft.
+      </p>
+      <div class="aw-grid">
+        <div class="aw">
+          <div class="awi">🧬</div>
+          <h4>GAN Technology</h4>
+          <p>Two neural networks compete —
+          Generator creates fake images,
+          Discriminator detects them</p>
+        </div>
+        <div class="aw">
+          <div class="awi">🎭</div>
+          <h4>Face Swapping</h4>
+          <p>Real-time face replacement
+          using deep learning —
+          misused for CEO fraud</p>
+        </div>
+        <div class="aw">
+          <div class="awi">🗣️</div>
+          <h4>Voice Cloning</h4>
+          <p>AI clones voices from
+          3 seconds of audio —
+          used in phone fraud attacks</p>
+        </div>
+        <div class="aw">
+          <div class="awi">🪪</div>
+          <h4>Document Morphing</h4>
+          <p>Identity documents altered
+          with AI to bypass
+          KYC verification</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <i class="fas fa-eye"></i>
+        How OpenCV Detects Deepfakes
+      </h2>
+      <div class="tips">
+        <div class="tip">
+          <span class="tipicon">📊</span>
+          <div>
+            <h4>Pixel Variance Analysis</h4>
+            <p>OpenCV measures pixel variance.
+            AI images have unnaturally low variance —
+            too smooth compared to real photos
+            with natural noise grain.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tipicon">🔊</span>
+          <div>
+            <h4>Laplacian Noise Detection</h4>
+            <p>Real cameras produce natural sensor noise.
+            OpenCV's Laplacian operator measures sharpness
+            and noise level — deepfakes lack natural grain.
+            </p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tipicon">✂️</span>
+          <div>
+            <h4>Canny Edge Density</h4>
+            <p>OpenCV's Canny edge detector finds boundary
+            patterns. AI faces have unnaturally perfect
+            edges or blurred inconsistencies at
+            face/hair boundaries.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tipicon">🎨</span>
+          <div>
+            <h4>Color Channel Analysis</h4>
+            <p>GAN models produce characteristic color
+            imbalances between RGB channels. OpenCV
+            splits and analyzes each channel to detect
+            unnatural distribution patterns.</p>
+          </div>
+        </div>
+        <div class="tip">
+          <span class="tipicon">📐</span>
+          <div>
+            <h4>Resolution Pattern</h4>
+            <p>AI generators produce images at standard
+            power-of-2 resolutions: 512×512, 1024×1024,
+            2048×2048 — a strong identifying feature
+            detected by OpenCV.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    <i class="fas fa-shield-halved"></i>
+    ThreatGuard AI |
+    Python + Flask + OpenCV + Firebase + Vercel |
+    Amisha Negi | HACKADEMIC 2026
+  </p>
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
