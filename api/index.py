@@ -23,6 +23,15 @@ CORS(app)
 
 # ── Firebase Init ─────────────────────────────
 def init_firebase():
+    import os
+from flask import send_from_directory
+
+@app.route("/")
+def serve_index():
+    root = os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    )
+    return send_from_directory(root, "index.html")
     if not firebase_admin._apps:
         try:
             key_json = os.environ.get("FIREBASE_KEY_JSON")
