@@ -1,13 +1,4 @@
-// ══════════════════════════════════════════
-// FIREBASE CONFIG — Replace with YOUR keys
-// ══════════════════════════════════════════
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
-// ══════════════════════════════════════════
-// TAB NAVIGATION
-// ══════════════════════════════════════════
 function showTab(name, btn) {
   document.querySelectorAll(".pane")
     .forEach(p => p.classList.remove("active"));
