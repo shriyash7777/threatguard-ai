@@ -1,19 +1,7 @@
 // ══════════════════════════════════════════
 // FIREBASE CONFIG — Replace with YOUR keys
 // ══════════════════════════════════════════
-{
-  "type": "service_account",
-  "project_id": "threatguard-ai-fa7dc",
-  "private_key_id": "d67b219559708b0390e237514a917c35090639d6",
-  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC8OnY03V8C4tTc\nTHBRRAILqblX8wfl1RkaEHhJL92xiUmBzUbJdCV8Sv0Lv7LxvxsXEP3pbjZAEg8l\nsJIWmZdFxJ3dvsw+axV8IUB8Id8l1+FmolG4bWojmN5DSQ3lCtDbRtKzNqkctZ7y\nq4VnMsrsjjPD1VWhFFaqE9dwICVF+aF0cgP53nyvLYhzMCbC3EIRqVV6Jor9zMyF\ndUq5FUX2IZNbFdiyKuAMRQdsMRoJ9lqGt8YDK+Kbp6/Ebe31TaRsLftB5G9L44hF\nz+PJk2ZSkMydq00LsOh6/U3V16TAMSzxn6WtxWiPDEulEelOXuqqFf/jE1RHsZIo\nN2y0YfvRAgMBAAECggEABLMczFtg+1RrjBDBEPt2wuI91VBIJyd/E6IF6bzMK45k\nGfTNXxFLR5TGdmNQ+OGaaiTi3+cjDp+nt55Trf7eAov7yrZwQD4sUHk+boakV0fG\njbrg+Y7n/L90OqzZmKUX5cyZTSsGn9Nh+ujcnMmzMLo0ZGXB+ynvhOuvRIC+DvVO\ndbMhN2SwwEcT5WT7i5FRCeBTevy6TYGsKWdpRfPkesKC2S7ddbBKN8PhH7NJYNF7\njnC7cvoMfVCXGpeUR/YFplfO4SNtmh8Y5dIdS6RxqVeODb8O12BT9OQRb0PPh9SA\nLLUUDnKONtvXlJePdSq0PanLI4vO0pFKgOTLdP1wCwKBgQD5i13feBLKVu0sbXh6\nIxZUn4Z0GLz06P/k287cLx/fnd/CNwttK4XHArvFEIBpFI4CRskLhLuwMQn8yPWx\n29HjfOMnQlYpaS8JM1uD+OuzEmqe/nvcl6XtdhwWNR97HKerM1UlyI1VAJ2tDJ0J\n28D9OIH3nxIu/m7LJemROvpADwKBgQDBGQX5zMyMe2TSBk4sW1AZDPh6C/6Qwsog\nZFFTChe48n0WRmXI/RSL8LWog4yCxo03EsQgsYFBUI4IDDWg9cXUPA7v+4Z6GJz4\nGuwYp5l+eblXe0xj0dX96/qstMGYhlcfWN9j9Ue7RMdQbJJrbxB72qnuNqwHlJSN\nrVsFuk4mHwKBgQDby4E3X49NYRst0o4XJeh5SLkocNGd9cvOTDz7exZb47Y+XjVW\nRsth6mpwvIQeCdi68JYL6zFVkxv05xxhN/i6ojmBTtCNUPP46p9ksk8IPuRifkui\nlH+1lB5RASFlUmvsQx5wVSEHCa/XyBBZqpFld+whqp5dfgUgMZh0LrpUyQKBgB1+\nTvVanJuQdVPG9sW7pL5Oxt0NW/KMbgcIi4tdbUYoc4aldgJ+9VZyi6yTezC2Vvdk\nfGRp+E4bmbYM91wAbhj+m2F4T4/ylncm1YzmfIFe4jpEcOSGNmM0WfNrIG7FhiUZ\nk/VWj4BA/xh/nNWf/yqLuYzS+O+neBEzu0VisXENAoGBAMUS9lBHI/UMVzhHQu48\nXVCV8rYG2GlWbj5ho8keFUMra7L4RV806W2NBRcmj72monYYVrF8XiYNDB3wDjJs\nGIvfycUHhZClRg2d6+MUjSVzV5t17PYLbIFoqC2dchULp0IhGhg4LGnvwP0/uybg\n/97sdFFF8pVZEkMGGdWTshnY\n-----END PRIVATE KEY-----\n",
-  "client_email": "firebase-adminsdk-fbsvc@threatguard-ai-fa7dc.iam.gserviceaccount.com",
-  "client_id": "103174761042720441614",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://oauth2.googleapis.com/token",
-  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
-  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40threatguard-ai-fa7dc.iam.gserviceaccount.com",
-  "universe_domain": "googleapis.com"
-}
+
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
